@@ -12,7 +12,7 @@ endif()
 if(MSVC)
     add_compile_options("/utf-8")
     add_compile_options("/MP")
-    add_compile_options("/W4;/WX;/Gy;/permissive-;/sdl")
+    add_compile_options("/W4;/WX;/Gy;/permissive-;/sdl;/EHsc")
     add_compile_options("/wd4127") # conditional expression is constant
     add_compile_options("/wd4251") # export dll with templates
 
@@ -21,6 +21,7 @@ if(MSVC)
 
     # https://github.com/actions/runner-images/issues/10004 https://github.com/microsoft/STL/releases/tag/vs-2022-17.10
     add_compile_definitions("_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR")
+    add_compile_definitions("_CRT_SECURE_NO_WARNINGS")
 
     set(release_link_options "/OPT:REF;/OPT:ICF")
     add_link_options("$<$<OR:$<CONFIG:Release>,$<CONFIG:RelWithDebInfo>>:${release_link_options}>")
